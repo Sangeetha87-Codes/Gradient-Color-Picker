@@ -1,0 +1,68 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 320px;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .pickers {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        input[type="color"] {
+            width: 70px;
+            height: 70px;
+            border: none;
+            cursor: pointer;
+            background: none;
+            transition: transform 0.3s;
+        }
+
+        input[type="color"]:hover {
+            transform: scale(1.1);
+        }
+
+        #gradientCode {
+            color: #fff;
+            font-size: 14px;
+            margin-top: 15px;
+            word-break: break-all;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+   
