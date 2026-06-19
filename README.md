@@ -18,5 +18,3 @@ A simple and modern dual color gradient generator built using HTML, CSS, and Jav
 2. View generated gradient
 3. Copy CSS code
 
-## 📷 Preview
-(Add screenshot here)
