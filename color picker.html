@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dual Color Picker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 320px;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .pickers {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        input[type="color"] {
+            width: 70px;
+            height: 70px;
+            border: none;
+            cursor: pointer;
+            background: none;
+            transition: transform 0.3s;
+        }
+
+        input[type="color"]:hover {
+            transform: scale(1.1);
+        }
+
+        #gradientCode {
+            color: #fff;
+            font-size: 14px;
+            margin-top: 15px;
+            word-break: break-all;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🎨 Gradient Picker</h1>
+
+        <div class="pickers">
+            <input type="color" id="color1" value="#667eea">
+            <input type="color" id="color2" value="#764ba2">
+        </div>
+
+        <p id="gradientCode"></p>
+
+        <button onclick="copyGradient()">Copy CSS</button>
+    </div>
+
+    <script>
+        const color1 = document.getElementById('color1');
+        const color2 = document.getElementById('color2');
+        const gradientCode = document.getElementById('gradientCode');
+
+        function updateGradient() {
+            const gradient = `linear-gradient(135deg, ${color1.value}, ${color2.value})`;
+
+            document.body.style.background = gradient;
+            gradientCode.textContent = gradient;
+        }
+
+        color1.addEventListener('input', updateGradient);
+        color2.addEventListener('input', updateGradient);
+
+        function copyGradient() {
+            navigator.clipboard.writeText(gradientCode.textContent);
+            alert("Gradient copied!");
+        }
+
+        // Initialize
+        updateGradient();
+    </script>
+
+</body>
+</html>
